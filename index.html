@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmos Digital | Future Tech Solutions</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap');
+
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #ec4899;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Custom Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dark .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+        .dark #loader { background: #0f172a; }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(79, 70, 229, 0.2);
+            border-top: 5px solid #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Portfolio Grid Transitions */
+        .portfolio-item {
+            transition: all 0.3s ease;
+        }
+        .portfolio-item.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-indigo-600 text-white w-12 h-12 rounded-full shadow-lg items-center justify-center cursor-pointer hover:bg-indigo-700 transition z-40 hidden flex opacity-0 translate-y-10" style="transition: all 0.3s ease;">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-atom text-indigo-600 dark:text-indigo-400"></i>
+                <span>COSMOS</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Home</a>
+                <a href="#services" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Services</a>
+                <a href="#portfolio" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Portfolio</a>
+                <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">About</a>
+                <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Contact</a>
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white dark:bg-slate-900 shadow-lg border-t dark:border-slate-800">
+            <div class="flex flex-col p-4 space-y-4">
+                <a href="#home" class="mobile-link hover:text-indigo-600">Home</a>
+                <a href="#services" class="mobile-link hover:text-indigo-600">Services</a>
+                <a href="#portfolio" class="mobile-link hover:text-indigo-600">Portfolio</a>
+                <a href="#about" class="mobile-link hover:text-indigo-600">About</a>
+                <a href="#contact" class="mobile-link hover:text-indigo-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute top-20 right-0 w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
+        <div class="absolute bottom-20 left-0 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="container mx-auto px-6 relative z-10 flex flex-col-reverse md:flex-row items-center">
+            <div class="w-full md:w-1/2 text-center md:text-left mt-12 md:mt-0">
+                <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-indigo-600 uppercase bg-indigo-100 rounded-full dark:bg-indigo-900/30 dark:text-indigo-400">
+                    Next Gen Agency
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
+                    We Build <br>
+                    <span class="gradient-text type-writer" data-text='["Digital Dreams", "Future Tech", "Awesome Webs"]'>Digital Dreams</span>
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-lg mx-auto md:mx-0">
+                    Transforming ideas into reality with cutting-edge web development, design, and digital strategies.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#contact" class="px-8 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition shadow-lg hover:shadow-indigo-500/30 font-semibold">
+                        Get Started
+                    </a>
+                    <a href="#portfolio" class="px-8 py-3 border border-slate-300 dark:border-slate-700 rounded-lg hover:border-indigo-600 dark:hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition font-semibold">
+                        View Work
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center justify-center md:justify-start gap-8 text-slate-400">
+                    <i class="fa-brands fa-google text-2xl hover:text-slate-600 dark:hover:text-slate-200 transition"></i>
+                    <i class="fa-brands fa-microsoft text-2xl hover:text-slate-600 dark:hover:text-slate-200 transition"></i>
+                    <i class="fa-brands fa-aws text-2xl hover:text-slate-600 dark:hover:text-slate-200 transition"></i>
+                    <i class="fa-brands fa-react text-2xl hover:text-slate-600 dark:hover:text-slate-200 transition"></i>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex justify-center">
+                <div class="relative w-full max-w-md">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500 to-pink-500 rounded-2xl transform rotate-6 opacity-30 blur-lg"></div>
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tech Setup" class="relative rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 animate-float">
+                    
+                    <!-- Floating Card -->
+                    <div class="absolute -bottom-6 -left-6 glass-panel p-4 rounded-xl shadow-xl flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                        <div class="bg-green-500 rounded-full p-2 text-white">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Lines of Code</p>
+                            <p class="font-bold">1M+</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Expertise</h2>
+                <div class="w-20 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    We deliver comprehensive digital solutions tailored to your business goals.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group p-8 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Web Development</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">
+                        High-performance websites using the latest frameworks like React, Vue, and Tailwind CSS.
+                    </p>
+                    <a href="#" class="text-indigo-600 font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Learn more <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group p-8 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:shadow-pink-500/10 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-pink-100 dark:bg-pink-900/30 text-pink-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">UI/UX Design</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">
+                        Intuitive and aesthetic interfaces that drive user engagement and conversion.
+                    </p>
+                    <a href="#" class="text-pink-600 font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Learn more <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group p-8 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Digital Marketing</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-4">
+                        SEO, Social Media, and PPC campaigns to grow your audience and revenue.
+                    </p>
+                    <a href="#" class="text-blue-600 font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Learn more <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-indigo-600 dark:bg-indigo-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="stat-item" data-target="150">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 count-up">0</div>
+                    <div class="text-indigo-200">Projects Completed</div>
+                </div>
+                <div class="stat-item" data-target="50">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 count-up">0</div>
+                    <div class="text-indigo-200">Happy Clients</div>
+                </div>
+                <div class="stat-item" data-target="10">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 count-up">0</div>
+                    <div class="text-indigo-200">Awards Won</div>
+                </div>
+                <div class="stat-item" data-target="5">
+                    <div class="text-4xl md:text-5xl font-bold mb-2 count-up">0</div>
+                    <div class="text-indigo-200">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Latest Projects</h2>
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <button class="filter-btn active px-6 py-2 rounded-full border border-indigo-600 bg-indigo-600 text-white transition" data-filter="all">All</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 dark:border-slate-700 hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400 transition" data-filter="web">Web Design</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 dark:border-slate-700 hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400 transition" data-filter="app">App Dev</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-slate-300 dark:border-slate-700 hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400 transition" data-filter="branding">Branding</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                <!-- Portfolio Items (Generated via JS or static) -->
+                <!-- Item 1 -->
+                <div class="portfolio-item group relative rounded-xl overflow-hidden shadow-lg" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 1" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-indigo-900/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center text-white p-4 text-center transform translate-y-4 group-hover:translate-y-0">
+                        <h4 class="text-xl font-bold mb-2">Corporate Dashboard</h4>
+                        <p class="text-sm text-indigo-200 mb-4">Web Design / React</p>
+                        <button class="px-4 py-2 bg-white text-indigo-900 rounded-full text-sm font-bold hover:bg-indigo-100 transition view-project-btn" data-id="1">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item group relative rounded-xl overflow-hidden shadow-lg" data-category="app">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 2" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-indigo-900/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center text-white p-4 text-center transform translate-y-4 group-hover:translate-y-0">
+                        <h4 class="text-xl font-bold mb-2">Fitness Tracker</h4>
+                        <p class="text-sm text-indigo-200 mb-4">Mobile App / Flutter</p>
+                        <button class="px-4 py-2 bg-white text-indigo-900 rounded-full text-sm font-bold hover:bg-indigo-100 transition view-project-btn" data-id="2">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item group relative rounded-xl overflow-hidden shadow-lg" data-category="branding">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 3" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-indigo-900/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center text-white p-4 text-center transform translate-y-4 group-hover:translate-y-0">
+                        <h4 class="text-xl font-bold mb-2">Eco Brand Identity</h4>
+                        <p class="text-sm text-indigo-200 mb-4">Branding / Illustration</p>
+                        <button class="px-4 py-2 bg-white text-indigo-900 rounded-full text-sm font-bold hover:bg-indigo-100 transition view-project-btn" data-id="3">View Details</button>
+                    </div>
+                </div>
+
+                 <!-- Item 4 -->
+                 <div class="portfolio-item group relative rounded-xl overflow-hidden shadow-lg" data-category="web">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 4" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-indigo-900/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center text-white p-4 text-center transform translate-y-4 group-hover:translate-y-0">
+                        <h4 class="text-xl font-bold mb-2">E-commerce Platform</h4>
+                        <p class="text-sm text-indigo-200 mb-4">Web / Shopify</p>
+                        <button class="px-4 py-2 bg-white text-indigo-900 rounded-full text-sm font-bold hover:bg-indigo-100 transition view-project-btn" data-id="4">View Details</button>
+                    </div>
+                </div>
+                 <!-- Item 5 -->
+                 <div class="portfolio-item group relative rounded-xl overflow-hidden shadow-lg" data-category="app">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 5" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-indigo-900/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center text-white p-4 text-center transform translate-y-4 group-hover:translate-y-0">
+                        <h4 class="text-xl font-bold mb-2">Travel Companion</h4>
+                        <p class="text-sm text-indigo-200 mb-4">App / iOS</p>
+                        <button class="px-4 py-2 bg-white text-indigo-900 rounded-full text-sm font-bold hover:bg-indigo-100 transition view-project-btn" data-id="5">View Details</button>
+                    </div>
+                </div>
+                 <!-- Item 6 -->
+                 <div class="portfolio-item group relative rounded-xl overflow-hidden shadow-lg" data-category="branding">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799314346d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 6" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-indigo-900/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col items-center justify-center text-white p-4 text-center transform translate-y-4 group-hover:translate-y-0">
+                        <h4 class="text-xl font-bold mb-2">NeoTech Logo</h4>
+                        <p class="text-sm text-indigo-200 mb-4">Branding / Vector</p>
+                        <button class="px-4 py-2 bg-white text-indigo-900 rounded-full text-sm font-bold hover:bg-indigo-100 transition view-project-btn" data-id="6">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="modal-backdrop"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 transition-all duration-300" id="modal-content">
+                <div class="relative">
+                    <button class="absolute top-4 right-4 bg-black/50 hover:bg-black/70 text-white rounded-full w-10 h-10 flex items-center justify-center transition z-10" id="close-modal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <img src="" alt="Project Detail" id="modal-image" class="w-full h-64 md:h-96 object-cover">
+                    <div class="p-8">
+                        <div class="flex flex-wrap gap-2 mb-4" id="modal-tags">
+                            <!-- Tags injected here -->
+                        </div>
+                        <h2 class="text-3xl font-bold mb-4" id="modal-title">Project Title</h2>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6" id="modal-desc">
+                            Lorem ipsum dolor sit amet.
+                        </p>
+                        <div class="flex gap-4">
+                            <button class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Visit Site</button>
+                            <button class="px-6 py-2 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition">View Code</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-50 dark:bg-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="w-full md:w-1/2">
+                     <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="rounded-2xl shadow-lg mt-8">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="rounded-2xl shadow-lg">
+                     </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">About Our Agency</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                        Cosmos Digital was founded on the belief that technology should extend human potential. We are a team of dreamers, designers, and developers who are passionate about creating digital experiences that leave a lasting impact.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                        From humble beginnings in a garage to a global agency, our mission remains the same: to deliver excellence and innovation in every pixel.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="p-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-lg mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Creative Vision</h4>
+                                <p class="text-sm text-slate-500">Thinking outside the box is our standard.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-lg mt-1">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Technical Excellence</h4>
+                                <p class="text-sm text-slate-500">Robust code that scales with you.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Slider -->
+    <section class="py-20 overflow-hidden">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12">Client Stories</h2>
+            
+            <div class="relative max-w-3xl mx-auto h-80" id="testimonial-container">
+                <!-- Testimonials will be injected here via JS -->
+            </div>
+            
+            <div class="flex justify-center gap-2 mt-6" id="testimonial-dots">
+                <!-- Dots injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-50 dark:bg-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
+                <p class="text-slate-600 dark:text-slate-400">Have a project in mind? Let's discuss.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-12 max-w-5xl mx-auto">
+                <div class="w-full md:w-1/3 space-y-8">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white dark:bg-slate-700 shadow-md rounded-full flex items-center justify-center text-indigo-600">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Visit Us</h4>
+                            <p class="text-slate-500 text-sm">123 Tech Avenue, Silicon Valley</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white dark:bg-slate-700 shadow-md rounded-full flex items-center justify-center text-indigo-600">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Email Us</h4>
+                            <p class="text-slate-500 text-sm">hello@cosmosdigital.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white dark:bg-slate-700 shadow-md rounded-full flex items-center justify-center text-indigo-600">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Call Us</h4>
+                            <p class="text-slate-500 text-sm">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-2/3 bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 transition" placeholder="John Doe" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 transition" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Subject</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 transition" placeholder="Project Inquiry" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 transition h-32 resize-none" placeholder="Tell us about your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition shadow-lg hover:shadow-indigo-500/30">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <a href="#" class="text-2xl font-bold flex items-center gap-2 text-white mb-4">
+                        <i class="fa-solid fa-atom text-indigo-500"></i>
+                        <span>COSMOS</span>
+                    </a>
+                    <p class="text-slate-500 text-sm">
+                        Creating digital experiences that inspire and innovate.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-indigo-400 transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-indigo-400 transition">About</a></li>
+                        <li><a href="#services" class="hover:text-indigo-400 transition">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-indigo-400 transition">Portfolio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-indigo-400 transition">Web Design</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Development</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">SEO Marketing</a></li>
+                        <li><a href="#" class="hover:text-indigo-400 transition">Consulting</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Newsletter</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-slate-800 border-none rounded-l-lg px-4 py-2 w-full focus:outline-none text-sm">
+                        <button class="bg-indigo-600 px-4 py-2 rounded-r-lg hover:bg-indigo-700 transition">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-600 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
+                &copy; 2023 Cosmos Digital. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Loader
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 1000);
+
+            // Dark Mode Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const html = document.documentElement;
+            const icon = themeToggle.querySelector('i');
+
+            // Check preference
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                html.classList.remove('dark');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                if (html.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    localStorage.theme = 'light';
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+
+            // Mobile Menu
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                const icon = btn.querySelector('i');
+                if(menu.classList.contains('hidden')){
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                }
+            });
+
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.querySelector('i').classList.remove('fa-xmark');
+                    btn.querySelector('i').classList.add('fa-bars');
+                });
+            });
+
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white', 'dark:bg-slate-900', 'shadow-md');
+                    navbar.classList.remove('py-4');
+                    navbar.classList.add('py-2');
+                } else {
+                    navbar.classList.remove('bg-white', 'dark:bg-slate-900', 'shadow-md');
+                    navbar.classList.remove('py-2');
+                    navbar.classList.add('py-4');
+                }
+            });
+
+            // Typing Effect for Hero
+            const typeWriterElement = document.querySelector('.type-writer');
+            const texts = JSON.parse(typeWriterElement.getAttribute('data-text'));
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typeSpeed = 100;
+
+            function type() {
+                const currentText = texts[textIndex];
+                
+                if (isDeleting) {
+                    typeWriterElement.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                    typeSpeed = 50;
+                } else {
+                    typeWriterElement.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                    typeSpeed = 100;
+                }
+
+                if (!isDeleting && charIndex === currentText.length) {
+                    isDeleting = true;
+                    typeSpeed = 2000; // Pause at end
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % texts.length;
+                    typeSpeed = 500;
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+            // Start typing
+            setTimeout(type, 1000);
+
+
+            // Portfolio Filtering
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+                        b.classList.add('border-slate-300', 'dark:border-slate-700');
+                    });
+                    // Add active to clicked
+                    btn.classList.remove('border-slate-300', 'dark:border-slate-700');
+                    btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('hidden');
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 50);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                item.classList.add('hidden');
+                            }, 300);
+                        }
+                    });
+                });
+            });
+
+            // Modal Logic
+            const modal = document.getElementById('project-modal');
+            const viewBtns = document.querySelectorAll('.view-project-btn');
+            const closeModal = document.getElementById('close-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+
+            // Data for modal (mock)
+            const projectData = {
+                1: { title: "Corporate Dashboard", desc: "A comprehensive analytics dashboard for a Fortune 500 company, featuring real-time data visualization.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+                2: { title: "Fitness Tracker", desc: "Mobile application tracking workouts, nutrition, and health metrics with Apple Health integration.", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+                3: { title: "Eco Brand Identity", desc: "Complete rebranding for a sustainable energy startup, including logo design and packaging.", img: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+                4: { title: "E-commerce Platform", desc: "Custom Shopify theme development for a luxury fashion brand with advanced filtering.", img: "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+                5: { title: "Travel Companion", desc: "iOS app helping travelers plan trips, book flights, and discover local gems.", img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+                6: { title: "NeoTech Logo", desc: "Vector illustration and logo design for a blockchain security firm.", img: "https://images.unsplash.com/photo-1626785774573-4b799314346d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+            };
+
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = btn.getAttribute('data-id');
+                    const data = projectData[id];
+                    
+                    document.getElementById('modal-title').textContent = data.title;
+                    document.getElementById('modal-desc').textContent = data.desc;
+                    document.getElementById('modal-image').src = data.img;
+
+                    modal.classList.remove('hidden');
+                    // Prevent body scroll
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const hideModal = () => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            };
+
+            closeModal.addEventListener('click', hideModal);
+            modalBackdrop.addEventListener('click', hideModal);
+
+            // Number Counter Animation
+            const statsSection = document.querySelector('.stat-item');
+            let started = false;
+
+            const startCounters = () => {
+                const counters = document.querySelectorAll('.count-up');
+                counters.forEach(counter => {
+                    const target = +counter.parentElement.getAttribute('data-target');
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = target / 100;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            // Intersection Observer for Animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (!started) {
+                            startCounters();
+                            started = true;
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            if(statsSection) {
+                // Observe the section container of stats
+                const section = statsSection.closest('section');
+                if (section) observer.observe(section);
+            }
+
+            // Back to Top Logic
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden');
+                    // slight delay to allow display block to apply before opacity transition
+                    setTimeout(() => {
+                        backToTopBtn.classList.remove('opacity-0', 'translate-y-10');
+                    }, 10);
+                } else {
+                    backToTopBtn.classList.add('opacity-0', 'translate-y-10');
+                    setTimeout(() => {
+                        backToTopBtn.classList.add('hidden');
+                    }, 300);
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Testimonial Slider Logic
+            const testimonials = [
+                {
+                    text: "Cosmos transformed our online presence. Their attention to detail and creative approach helped us double our leads in just three months. Highly recommended!",
+                    name: "Sarah Jenkins",
+                    role: "CEO, TechStart",
+                    img: "https://randomuser.me/api/portraits/women/44.jpg"
+                },
+                {
+                    text: "The team at Cosmos is simply phenomenal. They understood our vision perfectly and delivered a product that exceeded our expectations in every way.",
+                    name: "Michael Chang",
+                    role: "Founder, InnovateInc",
+                    img: "https://randomuser.me/api/portraits/men/32.jpg"
+                },
+                {
+                    text: "Professional, timely, and incredibly talented. The new branding has completely revitalized our company image in the market.",
+                    name: "Elena Rodriguez",
+                    role: "Marketing Dir, GreenLife",
+                    img: "https://randomuser.me/api/portraits/women/68.jpg"
+                }
+            ];
+
+            const testimonialContainer = document.getElementById('testimonial-container');
+            const dotsContainer = document.getElementById('testimonial-dots');
+            let currentTestimonial = 0;
+
+            // Render Testimonials
+            testimonials.forEach((t, index) => {
+                const el = document.createElement('div');
+                el.className = `absolute inset-0 transition-all duration-700 ease-in-out transform flex flex-col items-center justify-center`;
+                el.style.opacity = index === 0 ? '1' : '0';
+                el.style.transform = index === 0 ? 'translateX(0)' : 'translateX(100%)';
+                el.setAttribute('data-index', index);
+                
+                el.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 p-8 md:p-12 rounded-2xl shadow-2xl relative border border-slate-100 dark:border-slate-800 max-w-full w-full">
+                        <div class="text-6xl text-indigo-200 absolute top-4 left-6">
+                            <i class="fa-solid fa-quote-left"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <p class="text-lg md:text-xl italic text-slate-600 dark:text-slate-300 mb-6">"${t.text}"</p>
+                            <div class="flex items-center justify-center gap-4">
+                                <img src="${t.img}" alt="${t.name}" class="w-12 h-12 rounded-full border-2 border-indigo-500">
+                                <div class="text-left">
+                                    <h5 class="font-bold">${t.name}</h5>
+                                    <p class="text-xs text-slate-500">${t.role}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                testimonialContainer.appendChild(el);
+
+                // Create Dot
+                const dot = document.createElement('button');
+                dot.className = `w-3 h-3 rounded-full transition-colors ${index === 0 ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'}`;
+                dot.addEventListener('click', () => goToTestimonial(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            function goToTestimonial(index) {
+                const items = testimonialContainer.children;
+                const dots = dotsContainer.children;
+                
+                // Update dots
+                Array.from(dots).forEach((d, i) => {
+                    if (i === index) d.className = 'w-3 h-3 rounded-full transition-colors bg-indigo-600';
+                    else d.className = 'w-3 h-3 rounded-full transition-colors bg-slate-300 dark:bg-slate-700';
+                });
+
+                // Animate slides
+                Array.from(items).forEach((item, i) => {
+                    const itemIndex = parseInt(item.getAttribute('data-index'));
+                    if (itemIndex === index) {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    } else if (itemIndex < index) {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateX(-100%)';
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateX(100%)';
+                    }
+                });
+                
+                currentTestimonial = index;
+            }
+
+            // Auto advance
+            setInterval(() => {
+                let next = (currentTestimonial + 1) % testimonials.length;
+                goToTestimonial(next);
+            }, 5000);
+            
+            // Simple Form handling
+            const form = document.getElementById('contact-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button');
+                const originalText = btn.innerText;
+                
+                btn.innerText = 'Sending...';
+                btn.disabled = true;
+                btn.classList.add('opacity-75');
+                
+                setTimeout(() => {
+                    btn.innerText = 'Message Sent!';
+                    btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                    btn.classList.add('bg-green-600', 'hover:bg-green-700');
+                    
+                    setTimeout(() => {
+                        form.reset();
+                        btn.innerText = originalText;
+                        btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+                        btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-75');
+                    }, 3000);
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
